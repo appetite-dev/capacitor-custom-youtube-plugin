@@ -1,6 +1,6 @@
 # se-youtube-player
 
-Capacitor plugin for playing YouTube videos on iOS.
+Capacitor plugin for playing YouTube videos on iOS and Android. Requires Capacitor 9 (iOS 16+, Android 8.0 / API 26+).
 
 ## Project Structure
 
@@ -11,7 +11,7 @@ se-youtube-player/
 |   |-- interface.ts
 |   `-- web.ts
 |-- android/
-|   |-- src/main/java/com/stockedge/plugins/yotubeplayer/
+|   |-- src/main/java/com/stockedge/plugins/youtubeplayer/
 |   `-- src/main/res/
 |-- ios/
 |   |-- Sources/YoutubePlayerPlugin/

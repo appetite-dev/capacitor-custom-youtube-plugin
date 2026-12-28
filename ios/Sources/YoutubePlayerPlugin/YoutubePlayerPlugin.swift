@@ -1,6 +1,10 @@
 import Foundation
 import Capacitor
-import youtube_ios_player_helper
+#if canImport(YouTubeiOSPlayerHelper)
+import YouTubeiOSPlayerHelper // Swift Package Manager
+#else
+import youtube_ios_player_helper // CocoaPods
+#endif
 
 @objc(YoutubePlayerPlugin)
 public class YoutubePlayerPlugin: CAPPlugin, CAPBridgedPlugin, YTPlayerViewDelegate {

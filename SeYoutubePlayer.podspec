@@ -8,12 +8,11 @@ Pod::Spec.new do |s|
   s.summary = package['description']
   s.license = package['license']
   s.homepage = package['repository']['url']
-  s.author = package['author']
+  s.authors = { package['author']['name'] => package['author']['email'] }
   s.source = { :git => package['repository']['url'], :tag => s.version.to_s }
   s.source_files = 'ios/Sources/**/*.{swift,h,m,c,cc,mm,cpp}'
-  s.ios.deployment_target = '14.0'
+  s.ios.deployment_target = '16.0'
   s.dependency 'Capacitor'
   s.swift_version = '5.1'
-  # ADD THIS
   s.dependency 'youtube-ios-player-helper'
 end
