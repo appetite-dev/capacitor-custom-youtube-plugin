@@ -1,6 +1,6 @@
 {
   "name": "se-youtube-player",
-  "version": "0.0.1",
+  "version": "9.0.0",
   "description": "Play youtube video on any device",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
@@ -9,6 +9,7 @@
   "files": [
     "android/src/main/",
     "android/build.gradle",
+    "android/proguard-rules.pro",
     "dist/",
     "ios/Sources",
     "ios/Tests",
@@ -16,9 +17,9 @@
     "SeYoutubePlayer.podspec"
   ],
   "author": {
-    "name": "Sanjib Kumar Mandal",
-    "email": "sanjib0248@gmail.com",
-    "url": "https://koniat.com"
+    "name": "StockEdge",
+    "email": "sanjib.mandal@stockedge.com",
+    "url": "https://web.stockedge.com"
   },
   "license": "MIT",
   "repository": {
@@ -43,17 +44,17 @@
     "eslint": "eslint . --ext ts",
     "prettier": "prettier \"**/*.{css,html,ts,js,java}\" --plugin=prettier-plugin-java",
     "swiftlint": "node-swiftlint",
-    "docgen": "docgen --api YoutubePlayerPlugin --output-readme README.md --output-json dist/docs.json",
-    "build": "npm run clean && npm run docgen && tsc && rollup -c rollup.config.mjs",
-    "clean": "rimraf ./dist",
-    "watch": "tsc --watch",
+    "docgen": "node ./node_modules/@capacitor/docgen/bin/docgen --api YoutubePlayerPlugin --output-readme README.md --output-json dist/docs.json",
+    "build": "npm run clean && npm run docgen && node ./node_modules/typescript/bin/tsc && node ./node_modules/rollup/dist/bin/rollup -c rollup.config.mjs",
+    "clean": "node ./node_modules/rimraf/dist/esm/bin.mjs ./dist",
+    "watch": "node ./node_modules/typescript/bin/tsc --watch",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@capacitor/android": "^7.4.5",
-    "@capacitor/core": "^7.4.5",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
     "@capacitor/docgen": "^0.3.1",
-    "@capacitor/ios": "^7.4.5",
+    "@capacitor/ios": "^9.2.1",
     "@ionic/eslint-config": "^0.4.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
@@ -66,7 +67,7 @@
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "@capacitor/core": ">=7.4.5"
+    "@capacitor/core": ">=9.0.0"
   },
   "prettier": "@ionic/prettier-config",
   "swiftlint": "@ionic/swiftlint-config",
